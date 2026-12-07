@@ -19,7 +19,7 @@ import { readLimiter, writeLimiter } from "@/lib/rate-limit"
 const HEX_RE = /^[0-9a-fA-F]{1,128}$/
 
 export async function GET(req: NextRequest) {
-  const limited = readLimiter(req)
+  const limited = await readLimiter(req)
   if (limited) return limited
 
   const poolId = req.nextUrl.searchParams.get("pool_id")
@@ -54,7 +54,7 @@ export async function GET(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest) {
-  const limited = writeLimiter(req)
+  const limited = await writeLimiter(req)
   if (limited) return limited
 
   let body: { pool_id?: string; proposal_id?: string; voter_address?: string; vote?: boolean }

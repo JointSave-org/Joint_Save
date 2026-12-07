@@ -9,7 +9,7 @@ import { readLimiter } from "@/lib/rate-limit"
 
 export async function GET(req: NextRequest) {
   try {
-    const limited = readLimiter(req)
+    const limited = await readLimiter(req)
     if (limited) return limited
     const poolId = req.nextUrl.searchParams.get("poolId")
     const userAddress = req.nextUrl.searchParams.get("userAddress")

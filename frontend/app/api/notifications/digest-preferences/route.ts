@@ -25,7 +25,7 @@ function verifyWalletOwnership(req: NextRequest, walletFromPayload: string): Nex
 
 // GET /api/notifications/digest-preferences?wallet=<address>
 export async function GET(req: NextRequest) {
-  const limited = readLimiter(req)
+  const limited = await readLimiter(req)
   if (limited) return limited
 
   const wallet = req.nextUrl.searchParams.get("wallet")?.toLowerCase()
@@ -50,7 +50,7 @@ export async function GET(req: NextRequest) {
 
 // PUT /api/notifications/digest-preferences  { wallet_address, email, frequency }
 export async function PUT(req: NextRequest) {
-  const limited = writeLimiter(req)
+  const limited = await writeLimiter(req)
   if (limited) return limited
 
   const body = await req.json()

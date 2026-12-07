@@ -23,7 +23,7 @@ function verifyWalletOwnership(req: NextRequest, walletFromPayload: string): Nex
 // Body: { wallet: string, subscription: PushSubscription JSON }
 //   subscription shape: { endpoint, keys: { p256dh, auth } }
 export async function POST(req: NextRequest) {
-  const limited = writeLimiter(req)
+  const limited = await writeLimiter(req)
   if (limited) return limited
 
   let body: {
@@ -89,7 +89,7 @@ export async function POST(req: NextRequest) {
 // Headers: x-wallet-address: <connected wallet>
 // Body: { wallet: string, endpoint: string }
 export async function DELETE(req: NextRequest) {
-  const limited = writeLimiter(req)
+  const limited = await writeLimiter(req)
   if (limited) return limited
 
   let body: { wallet?: string; endpoint?: string }

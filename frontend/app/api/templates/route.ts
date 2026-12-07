@@ -14,7 +14,7 @@ import {
  * Body: { creator_address, name, description?, pool_type, config, is_public? }
  */
 export async function POST(req: NextRequest) {
-  const limited = writeLimiter(req)
+  const limited = await writeLimiter(req)
   if (limited) return limited
 
   let body: Record<string, unknown>
@@ -88,7 +88,7 @@ export async function POST(req: NextRequest) {
  *   ?wallet=X  — fetch the caller's templates
  */
 export async function GET(req: NextRequest) {
-  const limited = readLimiter(req)
+  const limited = await readLimiter(req)
   if (limited) return limited
 
   const id = req.nextUrl.searchParams.get("id")

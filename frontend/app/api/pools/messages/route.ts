@@ -60,7 +60,7 @@ async function getRateLimitWaitMs(poolId: string, wallet: string): Promise<numbe
 // ── GET ───────────────────────────────────────────────────────────────────────
 
 export async function GET(req: NextRequest) {
-  const limited = readLimiter(req)
+  const limited = await readLimiter(req)
   if (limited) return limited
 
   const { searchParams } = req.nextUrl

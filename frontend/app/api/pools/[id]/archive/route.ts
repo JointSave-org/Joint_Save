@@ -18,7 +18,7 @@ import { archivePoolMessage } from "@/lib/wallet-proof"
 import { isArchiveReason, type ArchiveReason } from "@/lib/archival"
 
 export async function PUT(req: NextRequest, ctx: { params: Promise<{ id: string }> }) {
-  const limited = writeLimiter(req)
+  const limited = await writeLimiter(req)
   if (limited) return limited
 
   const { id } = await ctx.params

@@ -4,7 +4,7 @@ import { readLimiter } from "@/lib/rate-limit"
 
 export async function GET(req: NextRequest) {
   try {
-    const limited = readLimiter(req)
+    const limited = await readLimiter(req)
     if (limited) return limited
 
     const wallet = req.nextUrl.searchParams.get("wallet")

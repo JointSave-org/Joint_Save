@@ -124,7 +124,7 @@ export const PENDING_TX_POLL_INTERVAL_MS = 10_000 as const
 // ── Rate Limiting ─────────────────────────────────────────────────────────────
 
 /**
- * Sliding-window size for the in-memory API rate limiter.
+ * Window size for the API rate limiter.
  * Unit: **milliseconds** (1 minute).
  */
 export const RATE_LIMIT_WINDOW_MS = 60_000 as const

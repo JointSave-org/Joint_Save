@@ -23,7 +23,7 @@ function verifyWalletOwnership(req: NextRequest, walletFromPayload: string): Nex
 // Returns the preference row for the given wallet+pool combination.
 // If poolId is omitted, returns the global (pool_id IS NULL) defaults.
 export async function GET(req: NextRequest) {
-  const limited = readLimiter(req)
+  const limited = await readLimiter(req)
   if (limited) return limited
 
   const wallet = req.nextUrl.searchParams.get("wallet")?.toLowerCase()
@@ -79,7 +79,7 @@ export async function GET(req: NextRequest) {
 //   { wallet, pool_id?, event_deposit?, event_payout?, event_member_joined?,
 //     event_member_left?, event_deadline_warning?, event_paused?, push_enabled? }
 export async function PUT(req: NextRequest) {
-  const limited = writeLimiter(req)
+  const limited = await writeLimiter(req)
   if (limited) return limited
 
   let body: Record<string, unknown>

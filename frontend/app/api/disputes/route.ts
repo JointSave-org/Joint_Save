@@ -56,7 +56,7 @@ async function isMember(poolId: string, wallet: string): Promise<boolean> {
 // ── GET ───────────────────────────────────────────────────────────────────────
 
 export async function GET(req: NextRequest) {
-  const limited = readLimiter(req)
+  const limited = await readLimiter(req)
   if (limited) return limited
 
   const poolId = req.nextUrl.searchParams.get("pool_id")
@@ -94,7 +94,7 @@ export async function GET(req: NextRequest) {
 // ── POST ──────────────────────────────────────────────────────────────────────
 
 export async function POST(req: NextRequest) {
-  const limited = writeLimiter(req)
+  const limited = await writeLimiter(req)
   if (limited) return limited
 
   let body: Record<string, unknown>

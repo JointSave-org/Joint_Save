@@ -12,7 +12,7 @@ const COMMUNITY_PAGE_SIZE = 12
  * type and ordered by popularity (use_count) or recency.
  */
 export async function GET(req: NextRequest) {
-  const limited = readLimiter(req)
+  const limited = await readLimiter(req)
   if (limited) return limited
 
   const poolType = req.nextUrl.searchParams.get("pool_type")

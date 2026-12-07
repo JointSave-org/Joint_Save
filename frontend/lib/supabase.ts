@@ -902,11 +902,52 @@ export type Database = {
         }
         Relationships: []
       }
+      api_rate_limits: {
+        Row: {
+          rate_key: string
+          request_count: number
+          window_start: string
+          expires_at: string
+          updated_at: string
+        }
+        Insert: {
+          rate_key: string
+          request_count?: number
+          window_start?: string
+          expires_at: string
+          updated_at?: string
+        }
+        Update: {
+          request_count?: number
+          window_start?: string
+          expires_at?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
     }
     // supabase-js v2 requires these keys on the schema type; without them the
     // client can't match GenericSchema and every table degrades to `never`.
     Views: Record<string, never>
-    Functions: Record<string, never>
+    Functions: {
+      consume_rate_limit: {
+        Args: {
+          p_key: string
+          p_limit: number
+          p_window_ms: number
+        }
+        Returns: {
+          allowed: boolean
+          remaining: number
+          reset_at: string
+          retry_after_ms: number
+        }[]
+      }
+      prune_expired_rate_limits: {
+        Args: Record<string, never>
+        Returns: number
+      }
+    }
   }
 }
 

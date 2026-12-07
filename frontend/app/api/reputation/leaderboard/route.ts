@@ -90,7 +90,7 @@ interface LeaderboardEntry {
  *   top  — number of entries to return (default 10, max 100)
  */
 export async function GET(req: NextRequest) {
-  const limited = readLimiter(req)
+  const limited = await readLimiter(req)
   if (limited) return limited
 
   if (!REPUTATION_ID) {

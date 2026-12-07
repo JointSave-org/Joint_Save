@@ -44,7 +44,7 @@ import { revokePauseAuthorizationMessage } from "@/lib/wallet-proof"
 const MIN_USEFUL_LEDGERS = 14_400
 
 export async function GET(req: NextRequest) {
-  const limited = readLimiter(req)
+  const limited = await readLimiter(req)
   if (limited) return limited
 
   const poolId = req.nextUrl.searchParams.get("poolId")
@@ -99,7 +99,7 @@ export async function GET(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest) {
-  const limited = writeLimiter(req)
+  const limited = await writeLimiter(req)
   if (limited) return limited
 
   let body: {

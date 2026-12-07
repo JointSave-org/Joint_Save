@@ -6,7 +6,7 @@ import { jsonPublic } from "@/lib/cache-headers"
 // Batched sparkline data for many pools in one request, so the
 // Explore/My Groups grid doesn't fire one fetch per card.
 export async function GET(req: NextRequest) {
-  const limited = readLimiter(req)
+  const limited = await readLimiter(req)
   if (limited) return limited
 
   const idsParam = req.nextUrl.searchParams.get("poolIds")
