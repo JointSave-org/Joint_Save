@@ -23,7 +23,7 @@ import { runIncidentResponse } from "@/lib/server/incident-actions"
  */
 export async function POST(req: NextRequest) {
   try {
-    const limited = writeLimiter(req)
+    const limited = await writeLimiter(req)
     if (limited) return limited
 
     const admin = getAdminClient()

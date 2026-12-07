@@ -14,7 +14,7 @@ import { writeLimiter } from "@/lib/rate-limit"
 //
 // Body: { pool_id, event_type, title, body, url? }
 export async function POST(req: NextRequest) {
-  const limited = writeLimiter(req)
+  const limited = await writeLimiter(req)
   if (limited) return limited
 
   let body: {

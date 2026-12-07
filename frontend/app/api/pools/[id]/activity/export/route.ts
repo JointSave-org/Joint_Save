@@ -34,7 +34,7 @@ export async function GET(req: NextRequest, ctx: { params: Promise<{ id: string 
     return NextResponse.json({ error: "wallet required" }, { status: 400 })
   }
 
-  const limited = exportLimiter(req)
+  const limited = await exportLimiter(req)
   if (limited) return limited
 
   const { id } = await ctx.params

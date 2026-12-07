@@ -15,7 +15,7 @@ const VALID_STATUSES = ["pending", "attested", "received", "deposited", "failed"
  * refreshes and advance `status` as the attestation/deposit progresses.
  */
 export async function GET(req: NextRequest) {
-  const limited = readLimiter(req)
+  const limited = await readLimiter(req)
   if (limited) return limited
 
   const id = req.nextUrl.searchParams.get("id")
@@ -52,7 +52,7 @@ export async function GET(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest) {
-  const limited = writeLimiter(req)
+  const limited = await writeLimiter(req)
   if (limited) return limited
 
   try {

@@ -6,7 +6,7 @@ import { blockIfArchived } from "@/lib/server/archival-guard"
 
 export async function POST(req: NextRequest) {
   try {
-    const limited = writeLimiter(req)
+    const limited = await writeLimiter(req)
     if (limited) return limited
     const body = await req.json()
 
@@ -99,7 +99,7 @@ export async function POST(req: NextRequest) {
 
 export async function GET(req: NextRequest) {
   try {
-    const limited = readLimiter(req)
+    const limited = await readLimiter(req)
     if (limited) return limited
     const poolId = req.nextUrl.searchParams.get("id")
     const creatorAddress = req.nextUrl.searchParams.get("creator")
@@ -277,7 +277,7 @@ export async function GET(req: NextRequest) {
 
 export async function PATCH(req: NextRequest) {
   try {
-    const limited = writeLimiter(req)
+    const limited = await writeLimiter(req)
     if (limited) return limited
     const body = await req.json()
     const poolId = req.nextUrl.searchParams.get("id") || body.id

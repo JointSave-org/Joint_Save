@@ -20,7 +20,7 @@ async function getTemplate(admin: ReturnType<typeof getAdminClient>, id: string)
  * Body (usage):        { incrementUse: true } — bumps use_count (anyone)
  */
 export async function PUT(req: NextRequest, ctx: { params: Promise<{ id: string }> }) {
-  const limited = writeLimiter(req)
+  const limited = await writeLimiter(req)
   if (limited) return limited
 
   const { id } = await ctx.params
@@ -130,7 +130,7 @@ export async function PUT(req: NextRequest, ctx: { params: Promise<{ id: string 
  * Body: { wallet } — owner only.
  */
 export async function DELETE(req: NextRequest, ctx: { params: Promise<{ id: string }> }) {
-  const limited = writeLimiter(req)
+  const limited = await writeLimiter(req)
   if (limited) return limited
 
   const { id } = await ctx.params

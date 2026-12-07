@@ -20,7 +20,7 @@ const CACHE_TTL_MS = 5 * 60 * 1000 // 5 minutes
 
 export async function GET(req: NextRequest) {
   try {
-    const limited = readLimiter(req)
+    const limited = await readLimiter(req)
     if (limited) return limited
 
     const wallet = req.nextUrl.searchParams.get("wallet")?.toLowerCase()

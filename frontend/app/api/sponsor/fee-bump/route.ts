@@ -25,7 +25,7 @@ const SPONSOR_ADDRESS = process.env.NEXT_PUBLIC_SPONSOR_ADDRESS || ""
  */
 export async function POST(req: NextRequest) {
   try {
-    const limited = writeLimiter(req)
+    const limited = await writeLimiter(req)
     if (limited) return limited
 
     const body = await req.json()

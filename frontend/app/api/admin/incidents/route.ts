@@ -19,7 +19,7 @@ import { jsonPrivate } from "@/lib/cache-headers"
 const MAX_ROWS = 100
 
 export async function GET(req: NextRequest) {
-  const limited = readLimiter(req)
+  const limited = await readLimiter(req)
   if (limited) return limited
 
   const poolId = req.nextUrl.searchParams.get("poolId")

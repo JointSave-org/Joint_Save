@@ -28,7 +28,7 @@ export interface AuditRow {
  * pool's `creator_address` before any data is returned.
  */
 export async function GET(req: NextRequest) {
-  const limited = readLimiter(req)
+  const limited = await readLimiter(req)
   if (limited) return limited
 
   const poolId = req.nextUrl.searchParams.get("poolId")

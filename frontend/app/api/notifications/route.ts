@@ -6,7 +6,7 @@ import { readLimiter, writeLimiter } from "@/lib/rate-limit"
 // GET /api/notifications?wallet=<address>&page=<n>  — paginated full history
 export async function GET(req: NextRequest) {
   const wallet = req.nextUrl.searchParams.get("wallet")?.toLowerCase()
-  const limited = readLimiter(req)
+  const limited = await readLimiter(req)
   if (limited) return limited
   if (!wallet) return NextResponse.json({ error: "wallet required" }, { status: 400 })
 
@@ -50,7 +50,7 @@ export async function GET(req: NextRequest) {
 // POST /api/notifications  { wallet_address }  — mark all read
 export async function POST(req: NextRequest) {
   const { wallet_address } = await req.json()
-  const limited = writeLimiter(req)
+  const limited = await writeLimiter(req)
   if (limited) return limited
   if (!wallet_address)
     return NextResponse.json({ error: "wallet_address required" }, { status: 400 })

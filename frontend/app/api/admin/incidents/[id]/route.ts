@@ -29,7 +29,7 @@ const ACTIONS: IncidentAdminAction[] = ["resolve", "resume", "record_onchain"]
 const TX_HASH_PATTERN = /^[0-9a-f]{64}$/i
 
 export async function POST(req: NextRequest, ctx: { params: Promise<{ id: string }> }) {
-  const limited = writeLimiter(req)
+  const limited = await writeLimiter(req)
   if (limited) return limited
 
   const { id } = await ctx.params

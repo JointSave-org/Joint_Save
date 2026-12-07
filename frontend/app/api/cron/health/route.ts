@@ -16,7 +16,7 @@ const FAILURE_WINDOW_MS = 24 * 60 * 60 * 1000 // 24 hours
  * fires every 15 minutes, so that gap means several runs in a row failed.
  */
 export async function GET(req: NextRequest) {
-  const limited = readLimiter(req)
+  const limited = await readLimiter(req)
   if (limited) return limited
 
   const supabase = getAdminClient()

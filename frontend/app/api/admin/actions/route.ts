@@ -8,7 +8,7 @@ import { readLimiter, writeLimiter } from "@/lib/rate-limit"
  */
 export async function POST(req: NextRequest) {
   try {
-    const limited = writeLimiter(req)
+    const limited = await writeLimiter(req)
     if (limited) return limited
 
     const body = await req.json()
@@ -79,7 +79,7 @@ export async function POST(req: NextRequest) {
  */
 export async function GET(req: NextRequest) {
   try {
-    const limited = readLimiter(req)
+    const limited = await readLimiter(req)
     if (limited) return limited
 
     const poolId = req.nextUrl.searchParams.get("poolId")

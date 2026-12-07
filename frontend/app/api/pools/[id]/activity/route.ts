@@ -31,7 +31,7 @@ import {
 const PGRST_RANGE_NOT_SATISFIABLE = "PGRST103"
 
 export async function GET(req: NextRequest, ctx: { params: Promise<{ id: string }> }) {
-  const limited = readLimiter(req)
+  const limited = await readLimiter(req)
   if (limited) return limited
 
   const { id } = await ctx.params

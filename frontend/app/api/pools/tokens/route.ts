@@ -18,7 +18,7 @@ const isValidTokenId = (id: string) => id === "native" || /^C[A-Z2-7]{55}$/.test
  */
 export async function POST(req: NextRequest) {
   try {
-    const limited = writeLimiter(req)
+    const limited = await writeLimiter(req)
     if (limited) return limited
 
     const body = await req.json()

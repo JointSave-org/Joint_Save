@@ -3,7 +3,7 @@ import { NextRequest, NextResponse } from "next/server"
 import { readLimiter, writeLimiter } from "@/lib/rate-limit"
 
 export async function GET(req: NextRequest) {
-  const limited = readLimiter(req)
+  const limited = await readLimiter(req)
   if (limited) return limited
   const wallet = req.nextUrl.searchParams.get("wallet")?.toLowerCase()
   if (!wallet) return NextResponse.json({ error: "wallet required" }, { status: 400 })
@@ -19,7 +19,7 @@ export async function GET(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest) {
-  const limited = writeLimiter(req)
+  const limited = await writeLimiter(req)
   if (limited) return limited
   const body = await req.json()
   const { wallet_address, ...updates } = body
